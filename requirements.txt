@@ -2,3 +2,6 @@ pydantic>=2
 reportlab
 pypdf
 pytest
+google-genai
+python-dotenv
+mcp
