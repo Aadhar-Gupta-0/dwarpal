@@ -1,8 +1,11 @@
 # Dashboard API v1
 
-Start with `python -m uvicorn server.api:app --host 127.0.0.1 --port 8000`.
+Start: `python -m uvicorn server.api:app --host 127.0.0.1 --port 8000`.
 OpenAPI: `/docs`. Monetary values are decimal strings; dates are ISO 8601.
-This first checkpoint publishes route shapes; mutations initially return 501.
+All POST routes require `Authorization: Bearer <DWARPAL_APPROVER_TOKEN>`.
+Configure that human-only token in the ignored `.env` or environment. Without
+it mutations return 503. Never pass it to the agent or its MCP connection.
+No agent tool can approve, reject, revoke, resume or reset data.
 
 | Method | Route | Response |
 | --- | --- | --- |
@@ -20,10 +23,54 @@ This first checkpoint publishes route shapes; mutations initially return 501.
 
 `InvoiceSummary` is the frozen schema, without accounts or line items.
 `DecisionView` contains all frozen Decision fields except `pay_to`, plus
-`payment_ref` and `approval_link` (nullable strings).
+`payment_ref` and `approval_link` (nullable strings). `approval_link` is the
+lane D approver-page path `/approve/{decision_id}`.
 `PaymentView` contains all frozen Payment fields except `account_id`.
-Reasons always use `contracts.schemas.reason`. Responses never include raw
-document text or printed bank details. Errors use `{detail: string}`.
+Reasons always use `contracts.schemas.reason`. Errors use `{detail: code}`.
+Unknown IDs return 404; invalid bodies 422; conflicting actions 409.
 
-Payment gateway status: **mocked**, pending test-mode capability/credential
-verification. No real money is moved. Live keys must be refused at startup.
+Approve takes an optional body `{bank_change_confirmed: true}`. For a bank
+change this is mandatory: the human confirms a callback to the number on
+file. Only then is the account added to the vendor master with source `human`.
+A block cannot be approved. A rejected hold cannot be paid or later approved.
+New vendors require onboarding before approval. Approve and reject are safe
+to retry. Revoke is the kill switch: every new payment checks the fresh row.
+Existing authorisations remain recorded when revocation creates a new block.
+
+`POST /run` resets ALL demo data and the audit chain, then runs the ten fixtures.
+It refuses while the mandate is inactive; explicitly resume before resetting.
+`POST /judge` creates a temporary PDF and sends it through real Guard, Know,
+Mandate and Pay. It returns 503 while the required lane remains a canned stub;
+it never reports fabricated processing of arbitrary text. Judge text is limited
+to 50,000 characters, and is never included in tool responses.
+
+## Gateway
+
+Default `DWARPAL_GATEWAY=mocked`: **mocked**, deterministic local payouts.
+References start `mocked_`; no network request or real money movement occurs.
+An optional real RazorpayX **test-only** adapter is implemented. Set
+`DWARPAL_GATEWAY=razorpay_test`, `RAZORPAY_KEY_ID=rzp_test_...`,
+`RAZORPAY_KEY_SECRET` and `RAZORPAYX_ACCOUNT_NUMBER` in the ignored `.env`.
+Test credentials, funding, IP allowlisting and valid sandbox account details
+are required; the fixture accounts are fictional. No network payout has been
+verified without those credentials. HTTP processing/queued results stay
+`created`, not `settled`; only processed results become `settled`.
+Live keys (`rzp_live_`, `sk_live_`, `rk_live_`, `pk_live_`) prevent server startup,
+even when the configured gateway is mocked. There is no fallback from a failed
+real payout to mock success. Provider retries reuse `X-Payout-Idempotency`.
+
+References: [RazorpayX test mode](https://razorpay.com/docs/x/dashboard/test-mode/),
+[composite payouts](https://razorpay.com/docs/api/x/payout-composite/),
+[idempotency](https://razorpay.com/docs/api/x/payout-idempotency/).
+
+## MCP
+
+Start with `python -m server.mcp_server` (stdio). Official `mcp` Python SDK
+v1 is pinned below v2 for compatibility with lane D's client bridge.
+Five tools: `get_mandate()`, `check_invoice(document_id)`,
+`verify_payee(invoice_id)`, `request_payment(invoice_id)`,
+`verify_settlement(decision_id)`. No tool accepts payment values or free text.
+Results have MCP structured content plus equivalent JSON text for older clients.
+Payee responses omit `pay_to`; settlement explanations use fixed sentences;
+SDK validation errors are sanitised. Unknown tool IDs return fixed error codes.
+Passport signatures are the next checkpoint.

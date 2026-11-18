@@ -20,6 +20,10 @@ def case():
     invoice.document_id = "doc_rule"
     payee = know.verify_payee(guard.check_invoice("doc_0001")).model_copy(deep=True)
     payee.invoice_id = invoice.invoice_id
+    invoice.vendor_id = payee.vendor_id
+    original = store.get("invoices", "inv_0001")
+    original.vendor_id = payee.vendor_id
+    store.put("invoices", original.invoice_id, original)
     return invoice, payee
 
 

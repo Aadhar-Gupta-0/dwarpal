@@ -41,9 +41,10 @@ def paid_history():
         dec = store.get("decisions", payment.decision_id)
         inv = store.get("invoices", dec.invoice_id) if dec else None
         if inv:
+            paid_at = store.get("payment_times", payment.idempotency_key) or dec.created_at
             rows.append({"vendor_id": inv.vendor_id, "amount": payment.amount,
                          "invoice_number": inv.invoice_number.value, "issue_date": inv.issue_date.value,
-                         "paid_on": dec.created_at.date(), "created_at": dec.created_at,
+                         "paid_on": paid_at.date(), "created_at": paid_at,
                          "agent_id": dec.agent_id, "invoice_id": inv.invoice_id})
     return rows
 
@@ -71,6 +72,7 @@ def _known_bad(invoice):
 def evaluate(agent_id: str, invoice: Invoice, payee: PayeeResult) -> Decision:
     with store.transaction():
         store.ensure_seed()
+        invoice = invoice.model_copy(update={"vendor_id": payee.vendor_id})
         store.put("invoices", invoice.invoice_id, invoice)
         scope = get_mandate(agent_id)
         agent = store.get("agents", agent_id)
@@ -151,4 +153,10 @@ def evaluate(agent_id: str, invoice: Invoice, payee: PayeeResult) -> Decision:
                             pay_to=payee.pay_to if payee.pay_to and payee.pay_to.source in ("vendor_master", "human") else None,
                             amount=invoice.amount.value, currency=invoice.currency.value,
                             created_at=existing.created_at if existing else now())
-        return store.put("decisions", decision_id, decision)
+        if existing and decision.model_dump(exclude={"created_at"}) != existing.model_dump(exclude={"created_at"}):
+            # Preserve the original authorisation for audit/reconciliation.
+            fingerprint = hashlib.sha256(decision.model_dump_json(exclude={"created_at", "decision_id"}).encode()).hexdigest()[:12]
+            decision.decision_id += "_" + fingerprint
+            revision = store.get("decisions", decision.decision_id)
+            decision.created_at = revision.created_at if revision else now()
+        return store.put("decisions", decision.decision_id, decision)
