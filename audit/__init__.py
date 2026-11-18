@@ -1,16 +1,11 @@
-"""Tamper-evident audit log. Lane B.
-
-This one is real, not a stub: an append-only, hash-chained list held in
-memory. Lane B moves the storage to the database and keeps the hashing.
-"""
+"""Database-backed audit log. Hashing is identical to the original algorithm."""
 import hashlib
 import json
 from datetime import datetime, timezone
-
+import store
 from contracts.schemas import AuditEntry
 
 GENESIS = "0" * 64
-_log = []
 
 
 def _hash(prev_hash, seq, ts, actor, event, payload):
@@ -20,28 +15,30 @@ def _hash(prev_hash, seq, ts, actor, event, payload):
 
 
 def append(actor: str, event: str, payload: dict) -> int:
-    seq = len(_log) + 1
-    ts = datetime.now(timezone.utc)
-    prev = _log[-1].row_hash if _log else GENESIS
-    payload = json.loads(json.dumps(payload, default=str))
-    _log.append(AuditEntry(seq=seq, ts=ts, actor=actor, event=event, payload=payload, prev_hash=prev,
-                           row_hash=_hash(prev, seq, ts.isoformat(), actor, event, payload)))
-    return seq
+    with store.transaction():
+        log = entries()
+        seq = len(log) + 1
+        ts = datetime.now(timezone.utc)
+        prev = log[-1].row_hash if log else GENESIS
+        payload = json.loads(json.dumps(payload, default=str))
+        row = AuditEntry(seq=seq, ts=ts, actor=actor, event=event, payload=payload, prev_hash=prev,
+                         row_hash=_hash(prev, seq, ts.isoformat(), actor, event, payload))
+        store.put("audit_log", str(seq), row)
+        return seq
 
 
 def entries():
-    return list(_log)
+    return sorted(store.all("audit_log"), key=lambda e: e.seq)
 
 
 def verify_chain():
-    """Returns (ok, first_bad_seq)."""
     prev = GENESIS
-    for e in _log:
-        if e.prev_hash != prev or e.row_hash != _hash(prev, e.seq, e.ts.isoformat(), e.actor, e.event, e.payload):
-            return False, e.seq
+    for seq, e in enumerate(entries(), 1):
+        if e.seq != seq or e.prev_hash != prev or e.row_hash != _hash(prev, e.seq, e.ts.isoformat(), e.actor, e.event, e.payload):
+            return False, seq
         prev = e.row_hash
     return True, None
 
 
 def reset():
-    _log.clear()
+    store.clear("audit_log")

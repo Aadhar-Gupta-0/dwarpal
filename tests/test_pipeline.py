@@ -57,6 +57,8 @@ def test_retry_does_not_pay_twice(rows):
 
 def test_audit_chain_detects_tampering(rows):
     assert audit.verify_chain() == (True, None)
-    audit._log[4].payload["outcome"] = "allow"
+    entry = audit.entries()[4]
+    entry.payload["outcome"] = "allow"
+    store.put("audit_log", str(entry.seq), entry)
     ok, bad = audit.verify_chain()
     assert not ok and bad == 5
