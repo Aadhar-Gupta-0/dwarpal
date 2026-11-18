@@ -123,7 +123,14 @@ def run() -> dict:
     with store.transaction():
         if store.get("meta", "seeded") and not service.mandate.active(service.AGENT):
             raise service.ServiceError("resume_mandate_before_demo_reset", 409)
+        registered = store.all("agents")
+        nonces = store.all("passport_nonces")
         rows = run_pipeline.run()
+        for agent in registered:
+            store.put("agents", agent["agent_id"], agent)
+        import hashlib
+        for nonce in nonces:
+            store.put("passport_nonces", nonce["nonce_id"], nonce)
         return {"counts": {o: sum(r["decision"].outcome == o for r in rows) for o in ("allow", "hold", "block")},
                 "problems": run_pipeline.check(rows), "gateway": validate_config()}
 

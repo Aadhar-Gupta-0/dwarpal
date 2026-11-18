@@ -37,7 +37,9 @@ New vendors require onboarding before approval. Approve and reject are safe
 to retry. Revoke is the kill switch: every new payment checks the fresh row.
 Existing authorisations remain recorded when revocation creates a new block.
 
-`POST /run` resets ALL demo data and the audit chain, then runs the ten fixtures.
+`POST /run` resets demo data and the audit chain, then runs the ten fixtures.
+Registered public keys and consumed Passport nonces survive this HTTP demo reset.
+The engine-level `store.reset()` still wipes everything.
 It refuses while the mandate is inactive; explicitly resume before resetting.
 `POST /judge` creates a temporary PDF and sends it through real Guard, Know,
 Mandate and Pay. It returns 503 while the required lane remains a canned stub;
@@ -73,4 +75,38 @@ Five tools: `get_mandate()`, `check_invoice(document_id)`,
 Results have MCP structured content plus equivalent JSON text for older clients.
 Payee responses omit `pay_to`; settlement explanations use fixed sentences;
 SDK validation errors are sanitised. Unknown tool IDs return fixed error codes.
-Passport signatures are the next checkpoint.
+
+## Passport: mandatory on every MCP tool call
+
+Run `python -m server.passport init` once after the pipeline has seeded the DB.
+This creates/reuses `.env.passport` (git-ignored) and registers its Ed25519 public
+key against `agents.public_key`. The fixture placeholder cannot authenticate.
+The private key belongs to the agent host and must never be given to the model.
+For an existing key, register its public PEM using
+`python -m server.passport register --agent ap-agent-01 --key-file public.pem`.
+
+The client signs canonical JSON containing `agent_id`, `tool`, `arguments`,
+integer Unix `timestamp`, and a fresh `nonce`. It passes the signature in MCP
+request metadata, which is absent from model-visible tool parameters:
+
+```python
+from pathlib import Path
+from server.passport import sign_meta
+
+args = {"invoice_id": "inv_0001"}
+meta = sign_meta(Path(".env.passport").read_bytes(), "ap-agent-01",
+                 "request_payment", args)
+result = await session.call_tool("request_payment", args, meta=meta)
+```
+
+`_meta.dwarpal` contains `agent_id`, `timestamp`, `nonce`, `signature` (base64).
+Signatures bind the exact tool and arguments; the maximum clock skew is 300
+seconds. Nonces are single-use and stored in SQLite. Retrying a tool requires
+a fresh signature/nonce and returns the stored decision/payment. Calls without
+a valid signature fail closed with `passport`; `request_payment` additionally
+returns `outcome: block` and `rules_fired: [R1_passport]`. Agent identity is
+derived from the signature. MCP discovery/initialization require no payment
+authority. The trusted in-process fixture runner needs no runtime model/key.
+
+Lane D must add this signing helper to its MCP bridge before using `--mcp`.
+This is mandatory verification; there is no unsigned demo bypass.

@@ -55,9 +55,11 @@ def spent_today(agent_id):
 
 
 def _known_bad(invoice):
+    if hasattr(memory, "known_bad"):
+        return bool(memory.known_bad({"invoice_id": invoice.invoice_id}))
     account_hash = hashlib.sha256((invoice.bank_account.value + "|" + invoice.bank_code.value).encode()).hexdigest()
     document = store.get("documents", invoice.document_id) or {}
-    doc_hash = document.get("sha256")
+    doc_hash = document.get("sha256") if isinstance(document, dict) else hashlib.sha256(document).hexdigest() if isinstance(document, bytes) else None
     for incident in store.all("incidents"):
         if incident.get("outcome") != "block" and incident.get("approver_label") not in ("fraud", "reject"):
             continue

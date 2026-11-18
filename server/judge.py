@@ -33,7 +33,7 @@ def run_judge(text, kind):
                         y -= 14
                 pdf.save()
                 invoice = guard.analyse(path, document_id)
-                store.put("documents", document_id, {"document_id": document_id, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "kind": kind})
+                store.put("documents", document_id, path.read_bytes())
                 store.put("invoices", invoice.invoice_id, invoice)
         decision = service.request_payment(invoice_id)
         invoice = service.get_invoice(invoice_id)

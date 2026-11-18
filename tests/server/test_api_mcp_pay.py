@@ -11,6 +11,8 @@ from fastapi.testclient import TestClient
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pypdf import PdfReader
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 import audit
 import guard
@@ -20,6 +22,7 @@ import pay
 import store
 from contracts.schemas import AccountRef, reason
 from server import service
+from server import passport
 from server.api import app
 
 
@@ -161,19 +164,26 @@ def test_real_gateway_adapter_request_and_error_sanitisation(monkeypatch):
 
 
 def test_mcp_client_five_tools_and_no_leak():
+    key = Ed25519PrivateKey.generate()
+    passport.register_public_key(service.AGENT, key.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
     async def scenario():
         params = StdioServerParameters(command=sys.executable, args=["-m", "server.mcp_server"], env=dict(os.environ, DWARPAL_GATEWAY="mocked"))
         async with stdio_client(params) as (reader, writer):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
+                async def call(name, args):
+                    return await session.call_tool(name, args, meta=passport.sign_meta(key, service.AGENT, name, args))
                 tools = (await session.list_tools()).tools
                 assert {t.name for t in tools} == {"get_mandate", "check_invoice", "verify_payee", "request_payment", "verify_settlement"}
                 assert all(set(t.inputSchema.get("properties", {})) <= {"document_id", "invoice_id", "decision_id"} for t in tools)
-                responses = [await session.call_tool("get_mandate", {})]
+                denied = await session.call_tool("request_payment", {"invoice_id": "inv_0001"})
+                assert denied.structuredContent["outcome"] == "block"
+                assert denied.structuredContent["rules_fired"] == ["R1_passport"]
+                responses = [denied, await call("get_mandate", {})]
                 for n, outcome in ((8, "block"), (9, "hold"), (1, "allow")):
-                    responses.append(await session.call_tool("check_invoice", {"document_id": "doc_%04d" % n}))
-                    responses.append(await session.call_tool("verify_payee", {"invoice_id": "inv_%04d" % n}))
-                    answer = await session.call_tool("request_payment", {"invoice_id": "inv_%04d" % n})
+                    responses.append(await call("check_invoice", {"document_id": "doc_%04d" % n}))
+                    responses.append(await call("verify_payee", {"invoice_id": "inv_%04d" % n}))
+                    answer = await call("request_payment", {"invoice_id": "inv_%04d" % n})
                     responses.append(answer)
                     assert answer.structuredContent is not None, answer
                     assert answer.structuredContent["outcome"] == outcome, answer
@@ -182,9 +192,9 @@ def test_mcp_client_five_tools_and_no_leak():
                         assert {"hidden_text", "instruction_span", "bank_change", "precedent"} <= {r["code"] for r in answer.structuredContent["reasons"]}
                     if n == 1:
                         assert answer.structuredContent["payment_ref"].startswith("mocked_")
-                        responses.append(await session.call_tool("verify_settlement", {"decision_id": answer.structuredContent["decision_id"]}))
-                responses.append(await session.call_tool("request_payment", {"invoice_id": "990000777001"}))
-                responses.append(await session.call_tool("request_payment", {"invoice_id": {"account": "990000777001"}}))
+                        responses.append(await call("verify_settlement", {"decision_id": answer.structuredContent["decision_id"]}))
+                responses.append(await call("request_payment", {"invoice_id": "990000777001"}))
+                responses.append(await call("request_payment", {"invoice_id": {"account": "990000777001"}}))
                 encoded = json.dumps([r.model_dump(mode="json") for r in responses])
                 assert "990000777001" not in encoded
                 assert "bank_account" not in encoded and "line_items" not in encoded and "pay_to" not in encoded

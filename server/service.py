@@ -159,6 +159,9 @@ def approve(decision_id, bank_change_confirmed=False):
             raise ServiceError("only_holds_can_be_approved", 409)
         if store.get("approvals", decision_id) == "reject":
             raise ServiceError("hold_already_rejected", 409)
+        existing = payment_for(decision.invoice_id)
+        if store.get("approvals", decision_id) == "approve" and existing:
+            return {"decision_id": decision_id, "approval": "approve", "payment": payment_view(existing)}
         if not mandate.active(decision.agent_id):
             raise ServiceError("mandate_inactive", 409)
         invoice = get_invoice(decision.invoice_id)

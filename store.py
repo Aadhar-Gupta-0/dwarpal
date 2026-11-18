@@ -1,5 +1,6 @@
 """SQLite shared state. Contract models round-trip as JSON; reset wipes all rows."""
 import json
+import base64
 import os
 import sqlite3
 import threading
@@ -16,6 +17,8 @@ _lock = threading.RLock()
 
 
 def _encode(value):
+    if isinstance(value, (bytes, bytearray)):
+        return {"$bytes": base64.b64encode(value).decode("ascii")}
     if isinstance(value, BaseModel):
         name = type(value).__name__
         if getattr(schemas, name, None) is not type(value):
@@ -34,6 +37,8 @@ def _decode(value):
     if isinstance(value, list):
         return [_decode(v) for v in value]
     if isinstance(value, dict):
+        if "$bytes" in value:
+            return base64.b64decode(value["$bytes"])
         if "$model" in value:
             cls = getattr(schemas, value["$model"])
             if not isinstance(cls, type) or not issubclass(cls, BaseModel):

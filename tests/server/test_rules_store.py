@@ -60,7 +60,8 @@ def test_each_rule(case, rule_id, code):
     elif rule_id == "R4_lookalike":
         payee.status = "lookalike"
     elif rule_id == "R5_known_bad":
-        store.put("incidents", "test", {"outcome": "block", "artefacts": {"domain": inv.sender_domain.value}})
+        inv.bank_account.value = "990000777001"
+        inv.bank_code.value = "FAKE0009999"
     elif rule_id == "R6_duplicate":
         store.put("payment_history", "test", {"vendor_id": inv.vendor_id, "amount": "1", "paid_on": "2026-01-01", "invoice_number": inv.invoice_number.value})
     elif rule_id == "R7_provenance":
