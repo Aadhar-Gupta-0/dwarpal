@@ -115,3 +115,9 @@ textarea { width: 100%; min-height: 120px; resize: vertical; }
 .card .amt { font-size: 26px; font-weight: 700; }
 label.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-size: 14px; }
 label.check input { width: 20px; height: 20px; margin-top: 1px; }
+
+/* Approver token (human credential, kept in this tab only) */
+.tokenbox { display: flex; gap: 6px; align-items: center; font-size: 12.5px; flex-wrap: wrap; }
+.tokenbox label { color: #c7cfe2; }
+.tokenbox input { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid #5b6b94; background: #17213d; color: #fff; width: 170px; min-width: 0; }
+.tokenbox .btn { padding: 4px 10px; font-size: 12.5px; background: #fff; }

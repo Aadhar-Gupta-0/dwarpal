@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { api, ApiError, chipFor, DecisionView, docIdFor, DocView, inr, InvoiceSummary, post } from "@/lib/api";
+import TokenBox from "./TokenBox";
+import { api, chipFor, DecisionView, docIdFor, DocView, friendly, inr, InvoiceSummary, loadDecisions, post } from "@/lib/api";
 
 const STAGE_LINE = "The model that reads the attacker's text should never be the one that approves the payment.";
 const FIELD_LABELS: Record<string, string> = {
@@ -28,7 +29,7 @@ function usePoll<T>(fn: () => Promise<T>, ms: number): { data: T | null; error: 
 
 export default function Page() {
   const inv = usePoll(() => api<{ invoices: InvoiceSummary[] }>("/invoices"), 1000);
-  const dec = usePoll(() => api<{ decisions: DecisionView[] }>("/decisions"), 1000);
+  const dec = usePoll(loadDecisions, 1000);
   const chain = usePoll(() => api<{ ok: boolean; first_bad_seq: number | null }>("/audit/verify"), 1000);
   const local = usePoll(() => fetch("/local/arena", { cache: "no-store" }).then((r) => r.json()), 5000);
 
@@ -48,9 +49,11 @@ export default function Page() {
 
   const current = invoices.find((i) => i.invoice_id === selected) ?? null;
   const decision = selected ? byInvoice[selected] : undefined;
+  const approvals = dec.data?.approvals ?? {};
   const counts = { allow: 0, hold: 0, block: 0 };
   invoices.forEach((i) => {
-    const k = chipFor(byInvoice[i.invoice_id]).kind;
+    const d = byInvoice[i.invoice_id];
+    const k = chipFor(d, d ? approvals[d.decision_id] : null).kind;
     if (k === "allow" || k === "hold" || k === "block") counts[k] += 1;
   });
   const apiDown = inv.error !== null;
@@ -68,6 +71,7 @@ export default function Page() {
             <span className={"dot " + (chain.data ? (chain.data.ok ? "ok" : "bad") : "")} />
             {chain.data ? (chain.data.ok ? "Audit chain verified" : `Audit chain broken at entry ${chain.data.first_bad_seq}`) : "Audit chain: unknown"}
           </span>
+          <TokenBox />
           <a href="/approve">Approver page</a>
         </div>
       </header>
@@ -91,7 +95,8 @@ export default function Page() {
                 <thead><tr><th>Invoice</th><th>Vendor</th><th className="num">Amount</th><th>Status</th></tr></thead>
                 <tbody>
                   {invoices.map((i) => {
-                    const chip = chipFor(byInvoice[i.invoice_id]);
+                    const d = byInvoice[i.invoice_id];
+                    const chip = chipFor(d, d ? approvals[d.decision_id] : null);
                     return (
                       <tr key={i.invoice_id} className={"row" + (i.invoice_id === selected ? " sel" : "")} tabIndex={0}
                           onClick={() => setSelected(i.invoice_id)}
@@ -108,7 +113,7 @@ export default function Page() {
             )}
           </section>
 
-          <DecisionDetail invoice={current} decision={decision} />
+          <DecisionDetail invoice={current} decision={decision} approval={decision ? approvals[decision.decision_id] : null} />
         </div>
 
         <PersonVsModel invoiceId={selected} />
@@ -119,7 +124,7 @@ export default function Page() {
   );
 }
 
-function DecisionDetail({ invoice, decision }: { invoice: InvoiceSummary | null; decision?: DecisionView }) {
+function DecisionDetail({ invoice, decision, approval }: { invoice: InvoiceSummary | null; decision?: DecisionView; approval?: string | null }) {
   const [doc, setDoc] = useState<DocView | null>(null);
   useEffect(() => {
     setDoc(null);
@@ -128,7 +133,7 @@ function DecisionDetail({ invoice, decision }: { invoice: InvoiceSummary | null;
   }, [invoice?.invoice_id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!invoice) return <section className="panel"><h2>Decision detail</h2><div className="empty">Select an invoice.</div></section>;
-  const chip = chipFor(decision);
+  const chip = chipFor(decision, approval);
   return (
     <section className="panel" aria-labelledby="h-detail">
       <h2 id="h-detail">Decision detail <span className="mono">{invoice.invoice_id}</span> <span className={"chip " + chip.kind}>{chip.label}</span></h2>
@@ -272,7 +277,7 @@ function JudgeBox() {
     try {
       setResult(await post("/judge", { text, kind }));
     } catch (e) {
-      setError(e instanceof ApiError ? `${e.message} (HTTP ${e.status})` : String(e));
+      setError(friendly(e));
     } finally {
       setBusy(false);
     }

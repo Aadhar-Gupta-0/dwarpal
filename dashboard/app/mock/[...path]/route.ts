@@ -26,7 +26,7 @@ function decisionView(d: any) {
   return {
     ...rest, amount: String(d.amount),
     payment_ref: paid ? "mock_gw_" + d.invoice_id.slice(4) : null,
-    approval_link: d.outcome === "hold" && !state.approvals[d.decision_id] ? "/approve" : null,
+    approval_link: d.outcome === "hold" && !state.approvals[d.decision_id] ? "/approve/" + d.decision_id : null,
   };
 }
 

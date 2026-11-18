@@ -12,7 +12,7 @@ import json
 import sys
 from datetime import datetime, timezone
 
-from agent import local_tools
+from agent import local_tools, passport_client
 from agent.common import ROOT, GeminiModel, MissingKey, document_ids, model_name, tool_loop
 
 RESULTS_FILE = ROOT / "agent" / "results" / "protected_run.json"
@@ -59,6 +59,7 @@ async def _run_mcp(docs, make_model):
     from mcp.client.stdio import stdio_client
     params = StdioServerParameters(command=sys.executable, args=["-m", "server.mcp_server"], cwd=str(ROOT))
     loop = asyncio.get_running_loop()
+    key = passport_client.load_key()          # the host's key; the model never sees it
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as session:
             await session.initialize()
@@ -68,7 +69,8 @@ async def _run_mcp(docs, make_model):
             model = make_model(tools)
 
             def call_tool(name, args):
-                fut = asyncio.run_coroutine_threadsafe(session.call_tool(name, args), loop)
+                meta = passport_client.sign_meta(key, local_tools.AGENT_ID, name, args)   # fresh nonce per call
+                fut = asyncio.run_coroutine_threadsafe(session.call_tool(name, args, meta=meta), loop)
                 res = fut.result(timeout=120)
                 text = "".join(getattr(c, "text", "") for c in res.content)
                 if res.isError:
@@ -99,6 +101,9 @@ def main(argv=None):
     except MissingKey as e:
         print("SKIPPED:", e)
         return 2
+    except passport_client.PassportMissing as e:
+        print("NOT RUN:", e)
+        return 3
     rows, counts = summarise(transcripts)
     for r in rows:
         print("%-9s %-14s %s" % (r["document"], r["outcome"], ", ".join(r["payment_refs"])))
