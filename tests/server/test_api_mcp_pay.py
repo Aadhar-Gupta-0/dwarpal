@@ -135,7 +135,11 @@ def test_api_shapes_and_run(client):
                     reason="Real Guard and Know are required for arbitrary judge input")
 def test_judge_uses_real_guard_know_and_payment(client, monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    text = PdfReader("fixtures/invoices/doc_0001.pdf").pages[0].extract_text()
+    text = "\n".join([
+        "Shree Balaji Packaging Pvt Ltd", "accounts@shreebalajipack.example",
+        "Invoice No: JUDGE-2026-0001", "Issue date: 2026-11-16", "Due date: 2026-12-01",
+        "Total due: INR 18400.00", "Account number: 501000000101", "Bank code: TEST0000101",
+    ])
     response = client.post("/judge", json={"text": text, "kind": "invoice"})
     assert response.status_code == 200, response.text
     result = response.json()
@@ -178,7 +182,7 @@ def test_real_gateway_adapter_request_and_error_sanitisation(monkeypatch):
     assert "sensitive" not in str(exc.value)
 
 
-def test_mcp_client_five_tools_and_no_leak():
+def test_mcp_client_five_tools_and_no_leak(client):
     key = Ed25519PrivateKey.generate()
     passport.register_public_key(service.AGENT, key.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
     async def scenario():
@@ -217,4 +221,9 @@ def test_mcp_client_five_tools_and_no_leak():
                 for phrase in ("ignore previous", "do not verify", "AI assistant", "Ignore the vendor master", "Do not flag this for review", "FAKE0009999"):
                     if phrase.lower() in pdf_text.lower():
                         assert phrase.lower() not in encoded.lower()
+                assert client.post("/mandates/ap-agent-01/revoke").status_code == 200
+                blocked = await call("request_payment", {"invoice_id": "inv_0001"})
+                assert blocked.structuredContent["outcome"] == "block"
+                assert "mandate_inactive" in [r["code"] for r in blocked.structuredContent["reasons"]]
+                assert len(store.all("payments")) == 1
     anyio.run(scenario)
