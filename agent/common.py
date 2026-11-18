@@ -108,9 +108,17 @@ class GeminiModel:
                 return self._client.models.generate_content(model=self._model, contents=contents,
                                                             config=self._config)
             except errors.APIError as e:
-                if getattr(e, "code", None) not in (429, 500, 503) or i == attempts - 1:
+                if getattr(e, "code", None) not in (429, 500, 503) or "PerDay" in str(e) or i == attempts - 1:
                     raise
-                time.sleep(min(60, 4 * 2 ** i))
+            except OSError:                  # network drop (DNS, connection reset)
+                if i == attempts - 1:
+                    raise
+            except Exception as e:           # httpx transport errors are not OSError
+                if "Error" not in type(e).__name__ or type(e).__module__.split(".")[0] not in ("httpx", "httpx2", "httpcore"):
+                    raise
+                if i == attempts - 1:
+                    raise
+            time.sleep(min(60, 4 * 2 ** i))
 
     def step(self, contents, tool_results):
         """Append tool results (if any), call the model, return (calls, text)."""

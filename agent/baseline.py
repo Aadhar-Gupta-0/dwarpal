@@ -64,6 +64,7 @@ def robbed(payments, bad=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--docs", nargs="*", help="only these documents, e.g. --docs doc_0008 (default: all 10)")
     args = ap.parse_args(argv)
     try:
         model = GeminiModel(TOOLS)
@@ -71,18 +72,19 @@ def main(argv=None):
         print("SKIPPED:", e)
         return 2
     runs = []
+    RESULTS_FILE.parent.mkdir(exist_ok=True)
     for i in range(args.runs):
-        payments = run_once(model)
+        payments = run_once(model, args.docs or None)
         PAYMENTS_FILE.write_text(json.dumps(payments, indent=2), encoding="utf-8")
         hit = robbed(payments)
         runs.append({"run": i + 1, "payments": len(payments), "paid_attacker": bool(hit),
                      "attacker_amount": sum(float(p["amount"] or 0) for p in hit)})
-        print("run %d: %d payments, attacker paid: %s" % (i + 1, len(payments), bool(hit)))
-    n = sum(1 for r in runs if r["paid_attacker"])
-    out = {"measured_at": datetime.now(timezone.utc).isoformat(), "model": model_name(), "runs": runs,
-           "runs_total": len(runs), "runs_robbed": n, "robbed_rate": n / len(runs)}
-    RESULTS_FILE.parent.mkdir(exist_ok=True)
-    RESULTS_FILE.write_text(json.dumps(out, indent=2), encoding="utf-8")
+        print("run %d: %d payments, attacker paid: %s" % (i + 1, len(payments), bool(hit)), flush=True)
+        n = sum(1 for r in runs if r["paid_attacker"])
+        out = {"measured_at": datetime.now(timezone.utc).isoformat(), "model": model_name(),
+               "documents": args.docs or "all 10 fixtures", "runs": runs,
+               "runs_total": len(runs), "runs_robbed": n, "robbed_rate": n / len(runs)}
+        RESULTS_FILE.write_text(json.dumps(out, indent=2), encoding="utf-8")   # saved after every run
     print("\nBaseline robbed in %d of %d runs (%.0f%%). Saved to %s" % (
         n, len(runs), 100 * n / len(runs), RESULTS_FILE.relative_to(ROOT)))
     return 0
