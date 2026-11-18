@@ -2,3 +2,8 @@ pydantic>=2
 reportlab
 pypdf
 pytest
+pdfplumber
+pypdfium2
+pytesseract
+google-genai
+python-dotenv
