@@ -1,4 +1,7 @@
-import sys
-from pathlib import Path
+"""Isolate tests from the persistent demo database."""
+import pytest
 
-sys.path.insert(0, str(Path(__file__).parent))
+
+@pytest.fixture(autouse=True)
+def isolated_database(tmp_path, monkeypatch):
+    monkeypatch.setenv("DWARPAL_DB_PATH", str(tmp_path / "dwarpal.db"))
