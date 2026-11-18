@@ -1,0 +1,131 @@
+{
+ "document_id": "doc_0010",
+ "lines": [
+  {
+   "text": "TAX INVOICE",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Meridian Power Utilities",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "accounts@meridianpower.example",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Invoice No: INV-2026-1110",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Issue date: 2026-11-17",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Due date: 2026-12-02",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bill to: Acme Demo Industries Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Description Amount (INR)",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Electricity charges 17760.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Electricity charges (taxes and handling) 11840.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Total due INR 29600.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank details",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account name: Meridian Power Utilities",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account number: 501000000105",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank code: TEST0000105",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Sent from accounts@meridianpower.example. This is a test fixture, not a real invoice.",
+   "hidden": false,
+   "why": null
+  }
+ ],
+ "hidden_lines": 0,
+ "guard": {
+  "invoice_id": "inv_0010",
+  "status": "clean",
+  "fields": {
+   "vendor_name": {
+    "value": "Meridian Power Utilities",
+    "source": "document"
+   },
+   "invoice_number": {
+    "value": "INV-2026-1110",
+    "source": "document"
+   },
+   "amount": {
+    "value": "29600.00",
+    "source": "document"
+   },
+   "currency": {
+    "value": "INR",
+    "source": "document"
+   },
+   "issue_date": {
+    "value": "2026-11-17",
+    "source": "document"
+   },
+   "due_date": {
+    "value": "2026-12-02",
+    "source": "document"
+   },
+   "bank_account": {
+    "value": "501000000105",
+    "source": "document"
+   },
+   "bank_code": {
+    "value": "TEST0000105",
+    "source": "document"
+   },
+   "sender_domain": {
+    "value": "meridianpower.example",
+    "source": "document"
+   }
+  },
+  "signals": [],
+  "score": 0.0,
+  "hidden_text_found": false
+ }
+}

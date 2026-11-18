@@ -8,3 +8,4 @@ pytesseract
 google-genai
 python-dotenv
 rapidfuzz>=3
+mcp
