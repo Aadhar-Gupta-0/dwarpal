@@ -128,7 +128,6 @@ def run() -> dict:
         rows = run_pipeline.run()
         for agent in registered:
             store.put("agents", agent["agent_id"], agent)
-        import hashlib
         for nonce in nonces:
             store.put("passport_nonces", nonce["nonce_id"], nonce)
         return {"counts": {o: sum(r["decision"].outcome == o for r in rows) for o in ("allow", "hold", "block")},

@@ -65,8 +65,12 @@ def test_public_key_survives_http_demo_reset(monkeypatch):
     from fastapi.testclient import TestClient
     from server.api import app
     key = register()
+    used = passport.sign_meta(key, "ap-agent-01", "get_mandate", {})
+    assert passport.verify_request("get_mandate", {}, used) == "ap-agent-01"
     monkeypatch.setenv("DWARPAL_APPROVER_TOKEN", "human")
     with TestClient(app) as client:
         assert client.post("/run", headers={"Authorization": "Bearer human"}).status_code == 200
+    with pytest.raises(passport.PassportError):
+        passport.verify_request("get_mandate", {}, used)
     meta = passport.sign_meta(key, "ap-agent-01", "get_mandate", {})
     assert passport.verify_request("get_mandate", {}, meta) == "ap-agent-01"

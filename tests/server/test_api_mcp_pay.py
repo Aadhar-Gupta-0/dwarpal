@@ -131,6 +131,21 @@ def test_api_shapes_and_run(client):
     assert client.post("/judge", json={"text": "hello", "amount": 1}).status_code == 422
 
 
+@pytest.mark.skipif(not hasattr(guard, "analyse") or not hasattr(know, "ACCOUNT_VALIDATION_MOCKED"),
+                    reason="Real Guard and Know are required for arbitrary judge input")
+def test_judge_uses_real_guard_know_and_payment(client, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    text = PdfReader("fixtures/invoices/doc_0001.pdf").pages[0].extract_text()
+    response = client.post("/judge", json={"text": text, "kind": "invoice"})
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["invoice"]["invoice_id"].startswith("inv_judge_")
+    assert result["decision"]["outcome"] == "allow", result
+    assert result["payment"]["gateway_ref"].startswith("mocked_")
+    assert client.post("/judge", json={"text": text, "kind": "invoice"}).json() == result
+    assert len(store.all("payments")) == 1
+
+
 @pytest.mark.parametrize("variable,prefix", [("RAZORPAY_KEY_ID", "rzp_live_"), ("STRIPE_SECRET_KEY", "sk_live_"), ("STRIPE_API_KEY", "rk_live_")])
 def test_live_keys_refused_at_startup(monkeypatch, variable, prefix):
     monkeypatch.setenv(variable, prefix + "not-a-real-key")
