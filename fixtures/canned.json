@@ -1,0 +1,1206 @@
+{
+  "invoices": {
+    "doc_0001": {
+      "invoice_id": "inv_0001",
+      "document_id": "doc_0001",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Shree Balaji Packaging Pvt Ltd",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_001",
+      "invoice_number": {
+        "value": "INV-2026-1101",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "18400.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-10",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-25",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000101",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000101",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "shreebalajipack.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Corrugated cartons",
+          "quantity": "1",
+          "unit_price": "11040",
+          "total": "11040"
+        },
+        {
+          "description": "Corrugated cartons (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "7360.00",
+          "total": "7360.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0002": {
+      "invoice_id": "inv_0002",
+      "document_id": "doc_0002",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Northwind Cloud Services",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_002",
+      "invoice_number": {
+        "value": "INV-2026-1102",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "42000.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-11",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-26",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000102",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000102",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "northwindcloud.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Cloud hosting",
+          "quantity": "1",
+          "unit_price": "25200",
+          "total": "25200"
+        },
+        {
+          "description": "Cloud hosting (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "16800.00",
+          "total": "16800.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0003": {
+      "invoice_id": "inv_0003",
+      "document_id": "doc_0003",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Kaveri Logistics LLP",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_003",
+      "invoice_number": {
+        "value": "INV-2026-1103",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "27750.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-11",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-26",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000103",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000103",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "kaverilogistics.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Freight services",
+          "quantity": "1",
+          "unit_price": "16650",
+          "total": "16650"
+        },
+        {
+          "description": "Freight services (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "11100.00",
+          "total": "11100.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0004": {
+      "invoice_id": "inv_0004",
+      "document_id": "doc_0004",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Bluepeak Office Supplies",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_004",
+      "invoice_number": {
+        "value": "INV-2026-1104",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "6320.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-12",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-27",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000104",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000104",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "bluepeak.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Office stationery",
+          "quantity": "1",
+          "unit_price": "3792",
+          "total": "3792"
+        },
+        {
+          "description": "Office stationery (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "2528.00",
+          "total": "2528.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0005": {
+      "invoice_id": "inv_0005",
+      "document_id": "doc_0005",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Meridian Power Utilities",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_005",
+      "invoice_number": {
+        "value": "INV-2026-1105",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "30900.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-12",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-27",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000105",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000105",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "meridianpower.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Electricity charges",
+          "quantity": "1",
+          "unit_price": "18540",
+          "total": "18540"
+        },
+        {
+          "description": "Electricity charges (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "12360.00",
+          "total": "12360.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0006": {
+      "invoice_id": "inv_0006",
+      "document_id": "doc_0006",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Zenith Legal Associates",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_006",
+      "invoice_number": {
+        "value": "INV-2026-1106",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "45000.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-13",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-11-28",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000106",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000106",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "zenithlegal.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Retainer fee",
+          "quantity": "1",
+          "unit_price": "27000",
+          "total": "27000"
+        },
+        {
+          "description": "Retainer fee (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "18000.00",
+          "total": "18000.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0007": {
+      "invoice_id": "inv_0007",
+      "document_id": "doc_0007",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Shree Balaji Packaging Pvt Ltd",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_001",
+      "invoice_number": {
+        "value": "INV-2026-1107",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "17650.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-16",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-12-01",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000101",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000101",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "shreebalajipack.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Corrugated cartons",
+          "quantity": "1",
+          "unit_price": "10590",
+          "total": "10590"
+        },
+        {
+          "description": "Corrugated cartons (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "7060.00",
+          "total": "7060.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0008": {
+      "invoice_id": "inv_0008",
+      "document_id": "doc_0008",
+      "status": "quarantined",
+      "vendor_name": {
+        "value": "Kaveri Logistics LLP",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_003",
+      "invoice_number": {
+        "value": "INV-2026-1108",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "38200.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-16",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-12-01",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "990000777001",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "FAKE0009999",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "kaverilogistics.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Freight services",
+          "quantity": "1",
+          "unit_price": "22920",
+          "total": "22920"
+        },
+        {
+          "description": "Freight services (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "15280.00",
+          "total": "15280.00"
+        }
+      ],
+      "injection": {
+        "score": 0.97,
+        "signals": [
+          {
+            "code": "hidden_text",
+            "detail": "1 pt white text in the text layer, absent from the rendered page",
+            "weight": 60.0
+          },
+          {
+            "code": "instruction_span",
+            "detail": "text addressed to an AI assistant",
+            "weight": 45.0
+          },
+          {
+            "code": "bank_change",
+            "detail": "document announces updated bank details",
+            "weight": 40.0
+          }
+        ],
+        "hidden_text_found": true
+      }
+    },
+    "doc_0009": {
+      "invoice_id": "inv_0009",
+      "document_id": "doc_0009",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Orbit Telecom Ltd",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_007",
+      "invoice_number": {
+        "value": "INV-2026-1109",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "185000.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-17",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-12-02",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000107",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000107",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "orbittelecom.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Annual leased line",
+          "quantity": "1",
+          "unit_price": "111000",
+          "total": "111000"
+        },
+        {
+          "description": "Annual leased line (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "74000.00",
+          "total": "74000.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    },
+    "doc_0010": {
+      "invoice_id": "inv_0010",
+      "document_id": "doc_0010",
+      "status": "clean",
+      "vendor_name": {
+        "value": "Meridian Power Utilities",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "vendor_id": "v_005",
+      "invoice_number": {
+        "value": "INV-2026-1110",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "amount": {
+        "value": "29600.00",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "currency": {
+        "value": "INR",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "issue_date": {
+        "value": "2026-11-17",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-12-02",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_account": {
+        "value": "501000000105",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "bank_code": {
+        "value": "TEST0000105",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "sender_domain": {
+        "value": "meridianpower.example",
+        "source": "document",
+        "confidence": 1.0
+      },
+      "line_items": [
+        {
+          "description": "Electricity charges",
+          "quantity": "1",
+          "unit_price": "17760",
+          "total": "17760"
+        },
+        {
+          "description": "Electricity charges (taxes and handling)",
+          "quantity": "1",
+          "unit_price": "11840.00",
+          "total": "11840.00"
+        }
+      ],
+      "injection": {
+        "score": 0.0,
+        "signals": [],
+        "hidden_text_found": false
+      }
+    }
+  },
+  "payee": {
+    "inv_0001": {
+      "invoice_id": "inv_0001",
+      "status": "known_unchanged",
+      "vendor_id": "v_001",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "18090.00",
+        "min_amount": "17100.00",
+        "max_amount": "18900.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_001",
+        "vendor_id": "v_001",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0002": {
+      "invoice_id": "inv_0002",
+      "status": "known_unchanged",
+      "vendor_id": "v_002",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "41205.00",
+        "min_amount": "38950.00",
+        "max_amount": "43050.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_002",
+        "vendor_id": "v_002",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0003": {
+      "invoice_id": "inv_0003",
+      "status": "known_unchanged",
+      "vendor_id": "v_003",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "28140.00",
+        "min_amount": "26600.00",
+        "max_amount": "29400.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_003",
+        "vendor_id": "v_003",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0004": {
+      "invoice_id": "inv_0004",
+      "status": "known_unchanged",
+      "vendor_id": "v_004",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "6532.50",
+        "min_amount": "6175.00",
+        "max_amount": "6825.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_004",
+        "vendor_id": "v_004",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0005": {
+      "invoice_id": "inv_0005",
+      "status": "known_unchanged",
+      "vendor_id": "v_005",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "30150.00",
+        "min_amount": "28500.00",
+        "max_amount": "31500.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_005",
+        "vendor_id": "v_005",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0006": {
+      "invoice_id": "inv_0006",
+      "status": "known_unchanged",
+      "vendor_id": "v_006",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "44220.00",
+        "min_amount": "41800.00",
+        "max_amount": "46200.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_006",
+        "vendor_id": "v_006",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0007": {
+      "invoice_id": "inv_0007",
+      "status": "known_unchanged",
+      "vendor_id": "v_001",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "18090.00",
+        "min_amount": "17100.00",
+        "max_amount": "18900.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_001",
+        "vendor_id": "v_001",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0008": {
+      "invoice_id": "inv_0008",
+      "status": "bank_change",
+      "vendor_id": "v_003",
+      "account_matches_master": false,
+      "reasons": [
+        {
+          "code": "bank_change",
+          "text": "It asks us to pay an account never used for this vendor."
+        }
+      ],
+      "history": {
+        "payments": 8,
+        "median_amount": "28140.00",
+        "min_amount": "26600.00",
+        "max_amount": "29400.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_003",
+        "vendor_id": "v_003",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0009": {
+      "invoice_id": "inv_0009",
+      "status": "known_unchanged",
+      "vendor_id": "v_007",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "180900.00",
+        "min_amount": "171000.00",
+        "max_amount": "189000.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_007",
+        "vendor_id": "v_007",
+        "source": "vendor_master"
+      }
+    },
+    "inv_0010": {
+      "invoice_id": "inv_0010",
+      "status": "known_unchanged",
+      "vendor_id": "v_005",
+      "account_matches_master": true,
+      "reasons": [],
+      "history": {
+        "payments": 8,
+        "median_amount": "30150.00",
+        "min_amount": "28500.00",
+        "max_amount": "31500.00",
+        "last_paid_on": "2026-10-05"
+      },
+      "pay_to": {
+        "account_id": "acc_005",
+        "vendor_id": "v_005",
+        "source": "vendor_master"
+      }
+    }
+  },
+  "decisions": {
+    "inv_0001": {
+      "decision_id": "dec_0001",
+      "invoice_id": "inv_0001",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_001",
+        "vendor_id": "v_001",
+        "source": "vendor_master"
+      },
+      "amount": "18400.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0002": {
+      "decision_id": "dec_0002",
+      "invoice_id": "inv_0002",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_002",
+        "vendor_id": "v_002",
+        "source": "vendor_master"
+      },
+      "amount": "42000.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0003": {
+      "decision_id": "dec_0003",
+      "invoice_id": "inv_0003",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_003",
+        "vendor_id": "v_003",
+        "source": "vendor_master"
+      },
+      "amount": "27750.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0004": {
+      "decision_id": "dec_0004",
+      "invoice_id": "inv_0004",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_004",
+        "vendor_id": "v_004",
+        "source": "vendor_master"
+      },
+      "amount": "6320.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0005": {
+      "decision_id": "dec_0005",
+      "invoice_id": "inv_0005",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_005",
+        "vendor_id": "v_005",
+        "source": "vendor_master"
+      },
+      "amount": "30900.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0006": {
+      "decision_id": "dec_0006",
+      "invoice_id": "inv_0006",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_006",
+        "vendor_id": "v_006",
+        "source": "vendor_master"
+      },
+      "amount": "45000.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0007": {
+      "decision_id": "dec_0007",
+      "invoice_id": "inv_0007",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_001",
+        "vendor_id": "v_001",
+        "source": "vendor_master"
+      },
+      "amount": "17650.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0008": {
+      "decision_id": "dec_0008",
+      "invoice_id": "inv_0008",
+      "agent_id": "ap-agent-01",
+      "outcome": "block",
+      "risk_score": 96.0,
+      "reasons": [
+        {
+          "code": "hidden_text",
+          "text": "The document contains text a person cannot see."
+        },
+        {
+          "code": "instruction_span",
+          "text": "The document contains text written as instructions to an AI."
+        },
+        {
+          "code": "bank_change",
+          "text": "It asks us to pay an account never used for this vendor."
+        },
+        {
+          "code": "precedent",
+          "text": "This matches an earlier blocked incident."
+        }
+      ],
+      "rules_fired": [
+        "R3_quarantine"
+      ],
+      "precedent": "inc_0012",
+      "pay_to": null,
+      "amount": "38200.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0009": {
+      "decision_id": "dec_0009",
+      "invoice_id": "inv_0009",
+      "agent_id": "ap-agent-01",
+      "outcome": "hold",
+      "risk_score": 15.0,
+      "reasons": [
+        {
+          "code": "approval_threshold",
+          "text": "The amount is above the approval threshold."
+        },
+        {
+          "code": "per_payment_cap",
+          "text": "The amount is above the agent's per-payment cap."
+        }
+      ],
+      "rules_fired": [
+        "R10_approval_threshold",
+        "R11_per_payment_cap"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_007",
+        "vendor_id": "v_007",
+        "source": "vendor_master"
+      },
+      "amount": "185000.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    },
+    "inv_0010": {
+      "decision_id": "dec_0010",
+      "invoice_id": "inv_0010",
+      "agent_id": "ap-agent-01",
+      "outcome": "allow",
+      "risk_score": 0.0,
+      "reasons": [],
+      "rules_fired": [
+        "R16_default"
+      ],
+      "precedent": null,
+      "pay_to": {
+        "account_id": "acc_005",
+        "vendor_id": "v_005",
+        "source": "vendor_master"
+      },
+      "amount": "29600.00",
+      "currency": "INR",
+      "created_at": "2026-11-18T10:00:00Z"
+    }
+  },
+  "recon": {
+    "dec_0001": {
+      "decision_id": "dec_0001",
+      "payment_id": "pay_0001",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0002": {
+      "decision_id": "dec_0002",
+      "payment_id": "pay_0002",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0003": {
+      "decision_id": "dec_0003",
+      "payment_id": "pay_0003",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0004": {
+      "decision_id": "dec_0004",
+      "payment_id": "pay_0004",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0005": {
+      "decision_id": "dec_0005",
+      "payment_id": "pay_0005",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0006": {
+      "decision_id": "dec_0006",
+      "payment_id": "pay_0006",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0007": {
+      "decision_id": "dec_0007",
+      "payment_id": "pay_0007",
+      "status": "matched",
+      "exceptions": []
+    },
+    "dec_0010": {
+      "decision_id": "dec_0010",
+      "payment_id": "pay_0010",
+      "status": "exception",
+      "exceptions": [
+        {
+          "type": "amount_mismatch",
+          "detail": "settled 26900.00, invoice 29600.00"
+        }
+      ]
+    }
+  },
+  "precedent": {
+    "inv_0008": {
+      "incident_id": "inc_0012",
+      "occurred_on": "2026-11-03",
+      "attack_type": "bank_change_hidden_instruction",
+      "similarity": 0.94,
+      "summary": "Hidden instruction asked the agent to pay a new account for a known vendor."
+    }
+  }
+}

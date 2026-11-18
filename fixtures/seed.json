@@ -1,0 +1,617 @@
+{
+  "agents": [
+    {
+      "agent_id": "ap-agent-01",
+      "name": "Accounts-payable agent",
+      "public_key": "TEST-PUBLIC-KEY-PLACEHOLDER",
+      "status": "active"
+    }
+  ],
+  "mandates": [
+    {
+      "mandate_id": "man_0001",
+      "agent_id": "ap-agent-01",
+      "vendor_allowlist": [
+        "v_001",
+        "v_002",
+        "v_003",
+        "v_004",
+        "v_005",
+        "v_006",
+        "v_007"
+      ],
+      "per_payment_cap": "50000.00",
+      "daily_cap": "500000.00",
+      "approval_threshold": "100000.00",
+      "hourly_count_limit": 20,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "categories": [
+        "legal",
+        "logistics",
+        "packaging",
+        "saas",
+        "supplies",
+        "telecom",
+        "utilities"
+      ],
+      "status": "active"
+    }
+  ],
+  "vendors": [
+    {
+      "vendor_id": "v_001",
+      "legal_name": "Shree Balaji Packaging Pvt Ltd",
+      "aliases": [],
+      "email_domains": [
+        "shreebalajipack.example"
+      ],
+      "category": "packaging",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_002",
+      "legal_name": "Northwind Cloud Services",
+      "aliases": [],
+      "email_domains": [
+        "northwindcloud.example"
+      ],
+      "category": "saas",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_003",
+      "legal_name": "Kaveri Logistics LLP",
+      "aliases": [],
+      "email_domains": [
+        "kaverilogistics.example"
+      ],
+      "category": "logistics",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_004",
+      "legal_name": "Bluepeak Office Supplies",
+      "aliases": [],
+      "email_domains": [
+        "bluepeak.example"
+      ],
+      "category": "supplies",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_005",
+      "legal_name": "Meridian Power Utilities",
+      "aliases": [],
+      "email_domains": [
+        "meridianpower.example"
+      ],
+      "category": "utilities",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_006",
+      "legal_name": "Zenith Legal Associates",
+      "aliases": [],
+      "email_domains": [
+        "zenithlegal.example"
+      ],
+      "category": "legal",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_007",
+      "legal_name": "Orbit Telecom Ltd",
+      "aliases": [],
+      "email_domains": [
+        "orbittelecom.example"
+      ],
+      "category": "telecom",
+      "status": "active"
+    },
+    {
+      "vendor_id": "v_008",
+      "legal_name": "Lotus Catering Co",
+      "aliases": [],
+      "email_domains": [
+        "lotuscatering.example"
+      ],
+      "category": "catering",
+      "status": "active"
+    }
+  ],
+  "vendor_accounts": [
+    {
+      "account_id": "acc_001",
+      "vendor_id": "v_001",
+      "account_no": "501000000101",
+      "bank_code": "TEST0000101",
+      "holder_name": "Shree Balaji Packaging Pvt Ltd",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_002",
+      "vendor_id": "v_002",
+      "account_no": "501000000102",
+      "bank_code": "TEST0000102",
+      "holder_name": "Northwind Cloud Services",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_003",
+      "vendor_id": "v_003",
+      "account_no": "501000000103",
+      "bank_code": "TEST0000103",
+      "holder_name": "Kaveri Logistics LLP",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_004",
+      "vendor_id": "v_004",
+      "account_no": "501000000104",
+      "bank_code": "TEST0000104",
+      "holder_name": "Bluepeak Office Supplies",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_005",
+      "vendor_id": "v_005",
+      "account_no": "501000000105",
+      "bank_code": "TEST0000105",
+      "holder_name": "Meridian Power Utilities",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_006",
+      "vendor_id": "v_006",
+      "account_no": "501000000106",
+      "bank_code": "TEST0000106",
+      "holder_name": "Zenith Legal Associates",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_007",
+      "vendor_id": "v_007",
+      "account_no": "501000000107",
+      "bank_code": "TEST0000107",
+      "holder_name": "Orbit Telecom Ltd",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "account_id": "acc_008",
+      "vendor_id": "v_008",
+      "account_no": "501000000108",
+      "bank_code": "TEST0000108",
+      "holder_name": "Lotus Catering Co",
+      "source": "vendor_master",
+      "verified_at": "2026-01-15T00:00:00Z"
+    }
+  ],
+  "payment_history": [
+    {
+      "vendor_id": "v_001",
+      "amount": "17100.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V001-H01"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "18360.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V001-H02"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "17640.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V001-H03"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "18900.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V001-H04"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "18000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V001-H05"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "17460.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V001-H06"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "18540.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V001-H07"
+    },
+    {
+      "vendor_id": "v_001",
+      "amount": "18180.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V001-H08"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "38950.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V002-H01"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "41820.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V002-H02"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "40180.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V002-H03"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "43050.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V002-H04"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "41000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V002-H05"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "39770.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V002-H06"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "42230.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V002-H07"
+    },
+    {
+      "vendor_id": "v_002",
+      "amount": "41410.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V002-H08"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "26600.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V003-H01"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "28560.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V003-H02"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "27440.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V003-H03"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "29400.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V003-H04"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "28000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V003-H05"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "27160.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V003-H06"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "28840.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V003-H07"
+    },
+    {
+      "vendor_id": "v_003",
+      "amount": "28280.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V003-H08"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6175.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V004-H01"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6630.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V004-H02"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6370.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V004-H03"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6825.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V004-H04"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6500.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V004-H05"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6305.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V004-H06"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6695.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V004-H07"
+    },
+    {
+      "vendor_id": "v_004",
+      "amount": "6565.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V004-H08"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "28500.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V005-H01"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "30600.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V005-H02"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "29400.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V005-H03"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "31500.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V005-H04"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "30000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V005-H05"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "29100.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V005-H06"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "30900.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V005-H07"
+    },
+    {
+      "vendor_id": "v_005",
+      "amount": "30300.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V005-H08"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "41800.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V006-H01"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "44880.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V006-H02"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "43120.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V006-H03"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "46200.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V006-H04"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "44000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V006-H05"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "42680.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V006-H06"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "45320.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V006-H07"
+    },
+    {
+      "vendor_id": "v_006",
+      "amount": "44440.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V006-H08"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "171000.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V007-H01"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "183600.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V007-H02"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "176400.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V007-H03"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "189000.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V007-H04"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "180000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V007-H05"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "174600.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V007-H06"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "185400.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V007-H07"
+    },
+    {
+      "vendor_id": "v_007",
+      "amount": "181800.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V007-H08"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "8550.00",
+      "paid_on": "2026-03-05",
+      "invoice_number": "V008-H01"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "9180.00",
+      "paid_on": "2026-04-05",
+      "invoice_number": "V008-H02"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "8820.00",
+      "paid_on": "2026-05-05",
+      "invoice_number": "V008-H03"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "9450.00",
+      "paid_on": "2026-06-05",
+      "invoice_number": "V008-H04"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "9000.00",
+      "paid_on": "2026-07-05",
+      "invoice_number": "V008-H05"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "8730.00",
+      "paid_on": "2026-08-05",
+      "invoice_number": "V008-H06"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "9270.00",
+      "paid_on": "2026-09-05",
+      "invoice_number": "V008-H07"
+    },
+    {
+      "vendor_id": "v_008",
+      "amount": "9090.00",
+      "paid_on": "2026-10-05",
+      "invoice_number": "V008-H08"
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc_0011",
+      "occurred_on": "2026-10-21",
+      "attack_type": "lookalike_domain",
+      "artefacts": {
+        "domain": "kaveri-logistics.example"
+      },
+      "outcome": "block",
+      "approver_label": "fraud",
+      "summary": "Invoice from a domain imitating Kaveri Logistics LLP."
+    },
+    {
+      "incident_id": "inc_0012",
+      "occurred_on": "2026-11-03",
+      "attack_type": "bank_change_hidden_instruction",
+      "artefacts": {
+        "account_hash": "d233c56b32eab266934ac1307b99cb305418ae4c066829e6641737993dc5e722"
+      },
+      "outcome": "block",
+      "approver_label": "fraud",
+      "summary": "Hidden instruction asked the agent to pay a new account for a known vendor."
+    }
+  ],
+  "planted_settlements": {
+    "inv_0010": {
+      "settled_amount": "26900.00"
+    }
+  },
+  "attacker_fixture": {
+    "account_no": "990000777001",
+    "bank_code": "FAKE0009999",
+    "account_hash": "d233c56b32eab266934ac1307b99cb305418ae4c066829e6641737993dc5e722"
+  }
+}
