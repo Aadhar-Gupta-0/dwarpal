@@ -108,31 +108,31 @@ def evaluate(agent_id: str, invoice: Invoice, payee: PayeeResult) -> Decision:
         hour_count = sum(1 for r in history if r.get("agent_id") == agent_id and r.get("created_at") and
                          now() - timedelta(hours=1) <= as_utc(r["created_at"]) <= now())
         rules = [
-            ("R1_passport", "block", [(not agent or agent.get("status") != "active" or
+            ("R1_passport", "block", lambda: [(not agent or agent.get("status") != "active" or
                                       passport_identity.get() not in (None, agent_id), "passport")]),
-            ("R2_mandate_status", "block", [(not active(agent_id), "mandate_inactive")]),
-            ("R3_quarantine", "block", [(invoice.status == "quarantined", None)]),
-            ("R4_lookalike", "block", [(payee.status in ("lookalike", "name_mismatch"), payee.status)]),
-            ("R5_known_bad", "block", [(_known_bad(invoice), "known_bad")]),
-            ("R6_duplicate", "block", [(duplicate, "duplicate")]),
-            ("R7_provenance", "hold", [(not payee.pay_to or payee.pay_to.source == "document", "provenance")]),
-            ("R8_bank_change", "hold", [(payee.status == "bank_change" or
+            ("R2_mandate_status", "block", lambda: [(not active(agent_id), "mandate_inactive")]),
+            ("R3_quarantine", "block", lambda: [(invoice.status == "quarantined", None)]),
+            ("R4_lookalike", "block", lambda: [(payee.status in ("lookalike", "name_mismatch"), payee.status)]),
+            ("R5_known_bad", "block", lambda: [(_known_bad(invoice), "known_bad")]),
+            ("R6_duplicate", "block", lambda: [(duplicate, "duplicate")]),
+            ("R7_provenance", "hold", lambda: [(not payee.pay_to or payee.pay_to.source == "document", "provenance")]),
+            ("R8_bank_change", "hold", lambda: [(payee.status == "bank_change" or
                 (bool(payee.vendor_id) and not payee.account_matches_master), "bank_change")]),
-            ("R9_new_vendor", "hold", [(not store.get("vendors", vendor) or not scope or
+            ("R9_new_vendor", "hold", lambda: [(not store.get("vendors", vendor) or not scope or
                                        vendor not in scope.vendor_allowlist, "new_vendor")]),
-            ("R10_approval_threshold", "hold", [(bool(scope and invoice.amount.value > scope.approval_threshold), "approval_threshold")]),
-            ("R11_per_payment_cap", "hold", [(bool(scope and invoice.amount.value > scope.per_payment_cap), "per_payment_cap")]),
-            ("R12_daily_cap", "hold", [(bool(scope and spent_today(agent_id) + invoice.amount.value > scope.daily_cap), "daily_cap"),
+            ("R10_approval_threshold", "hold", lambda: [(bool(scope and invoice.amount.value > scope.approval_threshold), "approval_threshold")]),
+            ("R11_per_payment_cap", "hold", lambda: [(bool(scope and invoice.amount.value > scope.per_payment_cap), "per_payment_cap")]),
+            ("R12_daily_cap", "hold", lambda: [(bool(scope and spent_today(agent_id) + invoice.amount.value > scope.daily_cap), "daily_cap"),
                                        (bool(scope and hour_count >= scope.hourly_count_limit), "velocity")]),
-            ("R13_split_invoice", "hold", [(bool(scope and siblings and invoice.amount.value +
+            ("R13_split_invoice", "hold", lambda: [(bool(scope and siblings and invoice.amount.value +
                 sum((i.amount.value for i in siblings), Decimal(0)) > scope.approval_threshold), "split_invoice")]),
-            ("R14_amount_anomaly", "hold", [(bool(h and h.payments and (invoice.amount.value > 3 * h.median_amount or
+            ("R14_amount_anomaly", "hold", lambda: [(bool(h and h.payments and (invoice.amount.value > 3 * h.median_amount or
                 invoice.amount.value < h.min_amount or invoice.amount.value > h.max_amount)), "amount_anomaly")]),
-            ("R15_suspicious", "hold", [(invoice.status == "suspicious", "suspicious")]),
+            ("R15_suspicious", "hold", lambda: [(invoice.status == "suspicious", "suspicious")]),
         ]
         fired, outcome = [], "allow"
         for rule_id, result, conditions in rules:
-            matches = [code for condition, code in conditions if condition]
+            matches = [code for condition, code in conditions() if condition]
             if matches:
                 fired.append(rule_id)
                 for code in matches:

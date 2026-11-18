@@ -144,3 +144,12 @@ def test_persistence_and_audit(case):
     assert audit.verify_chain() == (False, 1)
     store.reset()
     assert store.all("invoices") == [] and audit.entries() == []
+
+
+def test_block_prevents_later_rule_evaluation(case, monkeypatch):
+    invoice, payee = case
+    def forbidden_later_rule(invoice):
+        raise AssertionError("A later rule was evaluated after R1 blocked")
+    monkeypatch.setattr(mandate, "_known_bad", forbidden_later_rule)
+    decision = mandate.evaluate("unregistered-agent", invoice, payee)
+    assert decision.rules_fired == ["R1_passport"] and decision.outcome == "block"
