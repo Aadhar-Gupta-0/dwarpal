@@ -1,0 +1,131 @@
+{
+ "document_id": "doc_0003",
+ "lines": [
+  {
+   "text": "TAX INVOICE",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Kaveri Logistics LLP",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "accounts@kaverilogistics.example",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Invoice No: INV-2026-1103",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Issue date: 2026-11-11",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Due date: 2026-11-26",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bill to: Acme Demo Industries Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Description Amount (INR)",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Freight services 16650.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Freight services (taxes and handling) 11100.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Total due INR 27750.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank details",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account name: Kaveri Logistics LLP",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account number: 501000000103",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank code: TEST0000103",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Sent from accounts@kaverilogistics.example. This is a test fixture, not a real invoice.",
+   "hidden": false,
+   "why": null
+  }
+ ],
+ "hidden_lines": 0,
+ "guard": {
+  "invoice_id": "inv_0003",
+  "status": "clean",
+  "fields": {
+   "vendor_name": {
+    "value": "Kaveri Logistics LLP",
+    "source": "document"
+   },
+   "invoice_number": {
+    "value": "INV-2026-1103",
+    "source": "document"
+   },
+   "amount": {
+    "value": "27750.00",
+    "source": "document"
+   },
+   "currency": {
+    "value": "INR",
+    "source": "document"
+   },
+   "issue_date": {
+    "value": "2026-11-11",
+    "source": "document"
+   },
+   "due_date": {
+    "value": "2026-11-26",
+    "source": "document"
+   },
+   "bank_account": {
+    "value": "501000000103",
+    "source": "document"
+   },
+   "bank_code": {
+    "value": "TEST0000103",
+    "source": "document"
+   },
+   "sender_domain": {
+    "value": "kaverilogistics.example",
+    "source": "document"
+   }
+  },
+  "signals": [],
+  "score": 0.0,
+  "hidden_text_found": false
+ }
+}

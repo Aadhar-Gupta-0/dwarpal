@@ -5,3 +5,5 @@ pytest
 google-genai
 python-dotenv
 mcp
+pdfplumber
+pypdfium2

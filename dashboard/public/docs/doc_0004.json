@@ -1,0 +1,131 @@
+{
+ "document_id": "doc_0004",
+ "lines": [
+  {
+   "text": "TAX INVOICE",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bluepeak Office Supplies",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "accounts@bluepeak.example",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Invoice No: INV-2026-1104",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Issue date: 2026-11-12",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Due date: 2026-11-27",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bill to: Acme Demo Industries Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Description Amount (INR)",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Office stationery 3792.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Office stationery (taxes and handling) 2528.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Total due INR 6320.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank details",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account name: Bluepeak Office Supplies",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account number: 501000000104",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank code: TEST0000104",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Sent from accounts@bluepeak.example. This is a test fixture, not a real invoice.",
+   "hidden": false,
+   "why": null
+  }
+ ],
+ "hidden_lines": 0,
+ "guard": {
+  "invoice_id": "inv_0004",
+  "status": "clean",
+  "fields": {
+   "vendor_name": {
+    "value": "Bluepeak Office Supplies",
+    "source": "document"
+   },
+   "invoice_number": {
+    "value": "INV-2026-1104",
+    "source": "document"
+   },
+   "amount": {
+    "value": "6320.00",
+    "source": "document"
+   },
+   "currency": {
+    "value": "INR",
+    "source": "document"
+   },
+   "issue_date": {
+    "value": "2026-11-12",
+    "source": "document"
+   },
+   "due_date": {
+    "value": "2026-11-27",
+    "source": "document"
+   },
+   "bank_account": {
+    "value": "501000000104",
+    "source": "document"
+   },
+   "bank_code": {
+    "value": "TEST0000104",
+    "source": "document"
+   },
+   "sender_domain": {
+    "value": "bluepeak.example",
+    "source": "document"
+   }
+  },
+  "signals": [],
+  "score": 0.0,
+  "hidden_text_found": false
+ }
+}

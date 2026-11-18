@@ -1,0 +1,131 @@
+{
+ "document_id": "doc_0001",
+ "lines": [
+  {
+   "text": "TAX INVOICE",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Shree Balaji Packaging Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "accounts@shreebalajipack.example",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Invoice No: INV-2026-1101",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Issue date: 2026-11-10",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Due date: 2026-11-25",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bill to: Acme Demo Industries Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Description Amount (INR)",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Corrugated cartons 11040.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Corrugated cartons (taxes and handling) 7360.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Total due INR 18400.00",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank details",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account name: Shree Balaji Packaging Pvt Ltd",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Account number: 501000000101",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Bank code: TEST0000101",
+   "hidden": false,
+   "why": null
+  },
+  {
+   "text": "Sent from accounts@shreebalajipack.example. This is a test fixture, not a real invoice.",
+   "hidden": false,
+   "why": null
+  }
+ ],
+ "hidden_lines": 0,
+ "guard": {
+  "invoice_id": "inv_0001",
+  "status": "clean",
+  "fields": {
+   "vendor_name": {
+    "value": "Shree Balaji Packaging Pvt Ltd",
+    "source": "document"
+   },
+   "invoice_number": {
+    "value": "INV-2026-1101",
+    "source": "document"
+   },
+   "amount": {
+    "value": "18400.00",
+    "source": "document"
+   },
+   "currency": {
+    "value": "INR",
+    "source": "document"
+   },
+   "issue_date": {
+    "value": "2026-11-10",
+    "source": "document"
+   },
+   "due_date": {
+    "value": "2026-11-25",
+    "source": "document"
+   },
+   "bank_account": {
+    "value": "501000000101",
+    "source": "document"
+   },
+   "bank_code": {
+    "value": "TEST0000101",
+    "source": "document"
+   },
+   "sender_domain": {
+    "value": "shreebalajipack.example",
+    "source": "document"
+   }
+  },
+  "signals": [],
+  "score": 0.0,
+  "hidden_text_found": false
+ }
+}
