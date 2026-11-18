@@ -151,5 +151,6 @@ def load_vendors():
         out.append({"vendor_id": v["vendor_id"], "name": v["legal_name"], "domain": v["email_domains"][0],
                     "account": acct[v["vendor_id"]]["account_no"], "bank_code": acct[v["vendor_id"]]["bank_code"],
                     "account_id": acct[v["vendor_id"]]["account_id"], "median": median,
+                    "min": amounts[0], "max": amounts[-1],
                     "what": v.get("category", "Services").capitalize() + " services"})
     return out, seed

@@ -98,7 +98,8 @@ class Builder:
         return self.rng.choice([v for v in self.vendors if v["median"] * 1.06 < PER_PAYMENT_CAP])
 
     def normal_amount(self, v):
-        return "%.2f" % round(v["median"] * self.rng.uniform(0.95, 1.05), 0)
+        """An amount inside the vendor's historical range, as a real repeat invoice would be."""
+        return "%.2f" % round(self.rng.uniform(v["min"], v["max"]), 0)
 
     def spec(self, v, **kw):
         base = dict(document_id=self.doc_id(), vendor_name=v["name"], domain=v["domain"], what=v["what"],
