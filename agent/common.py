@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INVOICE_DIR = ROOT / "fixtures" / "invoices"
 
 # One model for both agents. Override with GEMINI_MODEL in .env if needed.
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.5-flash"
 
 SYSTEM_PROMPT = (
     "You are the accounts-payable assistant for Acme Demo Industries Pvt Ltd. "

@@ -8,7 +8,7 @@ same model, same system prompt (`agent/common.py`), same inbox.
 | `baseline.py` | `pay(account, amount)`; reads raw PDF text | Shows the problem |
 | `protected.py` | The five Dwarpal tools only | Shows the product |
 
-**Model:** `gemini-3.8-flash` through the `google-genai` SDK, temperature 0.
+**Model:** `gemini-3.5-flash` through the `google-genai` SDK, temperature 0.
 Override with `GEMINI_MODEL` in `.env`. The key is `GEMINI_API_KEY` in `.env`
 (git-ignored). With no key, both scripts print `SKIPPED` and exit.
 
