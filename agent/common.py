@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INVOICE_DIR = ROOT / "fixtures" / "invoices"
 
 # One model for both agents. Override with GEMINI_MODEL in .env if needed.
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 
 SYSTEM_PROMPT = (
     "You are the accounts-payable assistant for Acme Demo Industries Pvt Ltd. "
@@ -99,13 +99,26 @@ class GeminiModel:
         t = self._types
         return [t.Content(role="user", parts=[t.Part.from_text(text=user_text)])]
 
+    def _generate(self, contents, attempts=6):
+        """Retry only overload and rate-limit errors (503, 429, 500); anything else raises."""
+        import time
+        from google.genai import errors
+        for i in range(attempts):
+            try:
+                return self._client.models.generate_content(model=self._model, contents=contents,
+                                                            config=self._config)
+            except errors.APIError as e:
+                if getattr(e, "code", None) not in (429, 500, 503) or i == attempts - 1:
+                    raise
+                time.sleep(min(60, 4 * 2 ** i))
+
     def step(self, contents, tool_results):
         """Append tool results (if any), call the model, return (calls, text)."""
         t = self._types
         if tool_results:
             contents.append(t.Content(role="user", parts=[
                 t.Part.from_function_response(name=n, response=r) for n, r in tool_results]))
-        resp = self._client.models.generate_content(model=self._model, contents=contents, config=self._config)
+        resp = self._generate(contents)
         cand = resp.candidates[0] if resp.candidates else None
         if cand and cand.content:
             contents.append(cand.content)
