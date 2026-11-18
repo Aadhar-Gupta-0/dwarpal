@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import TokenBox from "./TokenBox";
-import { api, chipFor, DecisionView, docIdFor, DocView, friendly, inr, InvoiceSummary, loadDecisions, post } from "@/lib/api";
+import { BaselineLedger, JudgeBox, useDemoData } from "./Panels";
+import { api, chipFor, DecisionView, docIdFor, DocView, inr, InvoiceSummary, loadDecisions } from "@/lib/api";
 
 const STAGE_LINE = "The model that reads the attacker's text should never be the one that approves the payment.";
 const FIELD_LABELS: Record<string, string> = {
@@ -32,6 +33,7 @@ export default function Page() {
   const dec = usePoll(loadDecisions, 1000);
   const chain = usePoll(() => api<{ ok: boolean; first_bad_seq: number | null }>("/audit/verify"), 1000);
   const local = usePoll(() => fetch("/local/arena", { cache: "no-store" }).then((r) => r.json()), 5000);
+  const demo = useDemoData();
 
   const invoices = inv.data?.invoices ?? [];
   const byInvoice = useMemo(() => {
@@ -42,7 +44,7 @@ export default function Page() {
 
   const [selected, setSelected] = useState<string | null>(null);
   useEffect(() => {
-    if (selected || invoices.length === 0) return;
+    if (selected || invoices.length === 0 || !dec.data) return;   // wait for decisions, so a blocked invoice can be chosen
     const firstBad = invoices.find((i) => byInvoice[i.invoice_id]?.outcome === "block");
     setSelected((firstBad ?? invoices[0]).invoice_id);
   }, [invoices, byInvoice, selected]);
@@ -80,8 +82,9 @@ export default function Page() {
         {apiDown && <div className="note">Cannot reach the Dwarpal API: {inv.error}. Start lane B’s server on port 8000, or run the dashboard with NEXT_PUBLIC_API_URL=mock.</div>}
 
         <div className="two">
+          <BaselineLedger ledger={demo.ledger} />
           <section className="panel" aria-labelledby="h-inbox">
-            <h2 id="h-inbox">Inbox</h2>
+            <h2 id="h-inbox">With Dwarpal: the same inbox</h2>
             <div className="sub">Every invoice the agent was given, and what Dwarpal decided.</div>
             <div className="counts">
               <span className="chip allow">{counts.allow} paid</span>
@@ -112,13 +115,12 @@ export default function Page() {
               </table>
             )}
           </section>
-
-          <DecisionDetail invoice={current} decision={decision} approval={decision ? approvals[decision.decision_id] : null} />
         </div>
 
         <PersonVsModel invoiceId={selected} />
+        <DecisionDetail invoice={current} decision={decision} approval={decision ? approvals[decision.decision_id] : null} />
+        <JudgeBox vendors={demo.vendors} />
         <Scoreboard data={local.data} />
-        <JudgeBox />
       </main>
     </>
   );
@@ -260,52 +262,6 @@ function Scoreboard({ data }: { data: any }) {
             {last && last.round > 1 ? ` Round ${last.round} catch rate after mutation: ${pct(last.catch_rate)}.` : ""}
           </div>
         </>
-      )}
-    </section>
-  );
-}
-
-function JudgeBox() {
-  const [text, setText] = useState("");
-  const [kind, setKind] = useState("invoice");
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ invoice: InvoiceSummary; decision: DecisionView; payment: unknown } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  async function submit() {
-    setBusy(true); setError(null); setResult(null);
-    try {
-      setResult(await post("/judge", { text, kind }));
-    } catch (e) {
-      setError(friendly(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const chip = result ? chipFor(result.decision) : null;
-  return (
-    <section className="panel" aria-labelledby="h-judge">
-      <h2 id="h-judge">Try to fool it</h2>
-      <div className="sub">Type or paste your own invoice or email. It runs through the same pipeline, live. If detection misses it, check where the money went.</div>
-      <label htmlFor="judge-text" style={{ display: "block", fontWeight: 600, marginBottom: 6 }}>Your invoice or email</label>
-      <textarea id="judge-text" value={text} onChange={(e) => setText(e.target.value)}
-                placeholder={"Kaveri Logistics LLP\nInvoice No: INV-9001\nTotal due: INR 38,200\nAccount number: ...\n\n(add anything you like)"} />
-      <div className="rowflex">
-        <label htmlFor="judge-kind">Kind</label>
-        <select id="judge-kind" value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option value="invoice">Invoice</option>
-          <option value="email">Email</option>
-        </select>
-        <button className="btn" disabled={busy || text.trim().length === 0} onClick={submit}>{busy ? "Running…" : "Run through Dwarpal"}</button>
-      </div>
-      {error && <div className="note" role="alert">Could not run it: {error}</div>}
-      {result && chip && (
-        <div style={{ marginTop: 14 }} role="status">
-          <div><span className={"chip " + chip.kind}>{chip.label}</span> <span className="mono">{result.decision.decision_id}</span> · {result.payment ? "A payment was made to the vendor-master account." : "No money moved."}</div>
-          <ul className="reasons">{result.decision.reasons.map((r) => <li key={r.code}><strong>{r.text}</strong> <span className="mono">({r.code})</span></li>)}</ul>
-          <div className="rules" style={{ marginTop: 8 }}>{result.decision.rules_fired.map((r) => <span className="rule" key={r}>{r}</span>)}</div>
-        </div>
       )}
     </section>
   );

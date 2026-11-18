@@ -91,6 +91,7 @@ const DETAIL_TEXT: Record<string, string> = {
   gateway_unavailable: "The payment gateway is unavailable. Nothing was paid.",
   resume_mandate_before_demo_reset: "The mandate is revoked. Resume the agent before resetting the demo.",
   invalid_request: "The server rejected that request.",
+  guard_lane_unavailable: "The real Guard is not on this server yet, so it cannot read documents.",
 };
 
 export function friendly(e: unknown): string {

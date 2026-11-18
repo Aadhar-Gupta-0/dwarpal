@@ -121,3 +121,19 @@ label.check input { width: 20px; height: 20px; margin-top: 1px; }
 .tokenbox label { color: #c7cfe2; }
 .tokenbox input { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid #5b6b94; background: #17213d; color: #fff; width: 170px; min-width: 0; }
 .tokenbox .btn { padding: 4px 10px; font-size: 12.5px; background: #fff; }
+
+/* Baseline ledger */
+.alarm { background: var(--block-bg); color: #7f1d1d; border-left: 4px solid var(--block); padding: 10px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 10px; font-size: 14px; }
+.calm { background: var(--allow-bg); color: #14532d; border-left: 4px solid var(--allow); padding: 10px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 10px; }
+tr.bad td { background: #fff1f1; }
+
+/* Judge form */
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.tab { border: 1px solid var(--line); background: #fff; padding: 5px 12px; border-radius: 6px; color: var(--ink); }
+.tab.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.btn.small { padding: 4px 10px; font-size: 12.5px; }
+.formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.formgrid label, label.block { display: grid; gap: 4px; font-weight: 600; font-size: 12.5px; color: var(--muted); }
+label.block { margin-top: 4px; }
+.formgrid input, .formgrid select { font: inherit; font-weight: 400; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; background: #fff; min-width: 0; }
