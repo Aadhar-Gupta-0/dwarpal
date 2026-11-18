@@ -13,7 +13,7 @@ from guard import extract
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     extract._cache.clear()
     store.reset()
     yield

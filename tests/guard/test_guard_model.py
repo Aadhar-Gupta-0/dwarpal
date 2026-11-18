@@ -24,7 +24,7 @@ def fake_model(monkeypatch):
             if isinstance(payload, Exception):
                 raise payload
             return payload if isinstance(payload, str) else json.dumps(payload)
-        monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
+        monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-real")
         monkeypatch.setattr(extract, "_call_model", call)
         return seen
     return install
@@ -76,22 +76,32 @@ def test_model_failure_falls_back_without_crashing(make_pdf, fake_model, payload
 
 
 def test_extractor_call_passes_no_tools(monkeypatch):
-    genai = pytest.importorskip("google.genai")
+    openai = pytest.importorskip("openai")
     captured = {}
 
-    class FakeModels:
-        def generate_content(self, **kwargs):
+    class FakeResponses:
+        def parse(self, **kwargs):
             captured.update(kwargs)
-            return type("R", (), {"text": json.dumps(GOOD)})()
+            return type("R", (), {"output_text": json.dumps(GOOD)})()
 
     class FakeClient:
         def __init__(self, **kwargs):
-            self.models = FakeModels()
+            self.responses = FakeResponses()
 
-    monkeypatch.setattr(genai, "Client", FakeClient)
-    extract._call_model("test-key-not-real", "some-model", "visible text")
-    cfg = captured["config"]
-    assert not cfg.tools and cfg.tool_config is None
-    assert cfg.system_instruction == extract.SYSTEM_PROMPT
-    assert cfg.response_mime_type == "application/json" and cfg.response_schema is extract.RawInvoice
-    assert captured["contents"] == "<document>\nvisible text\n</document>"
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    out = extract._call_model("test-key-not-real", "some-model", "visible text")
+    assert json.loads(out) == GOOD
+    assert "tools" not in captured and "tool_choice" not in captured
+    assert captured["instructions"] == extract.SYSTEM_PROMPT
+    assert captured["text_format"] is extract.RawInvoice and captured["store"] is False
+    assert captured["input"] == "<document>\nvisible text\n</document>"
+
+
+def test_response_schema_is_accepted_as_strict():
+    pytest.importorskip("openai")
+    from openai.lib._parsing._responses import type_to_text_format_param
+    fmt = type_to_text_format_param(extract.RawInvoice)
+    assert fmt["type"] == "json_schema" and fmt["strict"] is True
+    schema = fmt["schema"]
+    assert schema["additionalProperties"] is False
+    assert set(schema["required"]) == set(extract.RawInvoice.model_fields)

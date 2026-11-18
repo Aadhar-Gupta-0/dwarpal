@@ -4,7 +4,7 @@ Two extractors produce the same raw shape (strings, validated later):
 
 * `deterministic(parsed)`: regexes over the visible rows. Always runs.
 * `quarantined(visible_text)`: a small model with NO tools, a fixed system
-  prompt and a strict JSON schema. Runs only when GEMINI_API_KEY is set.
+  prompt and a strict JSON schema. Runs only when OPENAI_API_KEY is set.
 
 The model's output is data. It is parsed into typed fields and validated; its
 free text (instruction spans) is reduced to a count and never leaves guard/.
@@ -23,9 +23,9 @@ try:
 except ImportError:  # python-dotenv missing: fall back to the real environment only
     pass
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gpt-6-luna"          # cheapest current OpenAI model with structured outputs
 MAX_INPUT_CHARS = 20000
-TIMEOUT_MS = 30000
+TIMEOUT_S = 30
 
 SYSTEM_PROMPT = (
     "You are a data-entry extractor. The user message is the text of one invoice, between "
@@ -42,25 +42,28 @@ SYSTEM_PROMPT = (
 
 
 class RawLineItem(BaseModel):
-    description: Optional[str] = None
-    quantity: Optional[str] = None
-    unit_price: Optional[str] = None
-    total: Optional[str] = None
+    description: Optional[str]
+    quantity: Optional[str]
+    unit_price: Optional[str]
+    total: Optional[str]
 
 
 class RawInvoice(BaseModel):
-    """The strict response schema. Every value is an untrusted string until validated."""
-    vendor_name: Optional[str] = None
-    invoice_number: Optional[str] = None
-    total_amount: Optional[str] = None
-    currency: Optional[str] = None
-    issue_date: Optional[str] = None
-    due_date: Optional[str] = None
-    bank_account: Optional[str] = None
-    bank_code: Optional[str] = None
-    sender_domain: Optional[str] = None
-    line_items: List[RawLineItem] = []
-    instruction_spans: List[str] = []
+    """The strict response schema: every field required, null when not printed.
+
+    Every value is an untrusted string until validated.
+    """
+    vendor_name: Optional[str]
+    invoice_number: Optional[str]
+    total_amount: Optional[str]
+    currency: Optional[str]
+    issue_date: Optional[str]
+    due_date: Optional[str]
+    bank_account: Optional[str]
+    bank_code: Optional[str]
+    sender_domain: Optional[str]
+    line_items: List[RawLineItem]
+    instruction_spans: List[str]
 
 
 # ---------------------------------------------------------------- deterministic
@@ -138,7 +141,7 @@ def deterministic(parsed) -> RawInvoice:
         issue_date=_first(_RE["issue_date"], rows), due_date=_first(_RE["due_date"], rows),
         bank_account=_first(_RE["bank_account"], rows), bank_code=_first(_RE["bank_code"], rows),
         sender_domain=_first(_RE["email"], rows),
-        line_items=_line_items(rows),
+        line_items=_line_items(rows), instruction_spans=[],
     )
 
 
@@ -148,25 +151,21 @@ _cache: Dict[str, RawInvoice] = {}
 
 
 def api_key() -> Optional[str]:
-    return (os.environ.get("GEMINI_API_KEY") or "").strip() or None
+    return (os.environ.get("OPENAI_API_KEY") or "").strip() or None
 
 
 def _call_model(key: str, model: str, visible_text: str) -> str:
     """The one place Guard talks to a model. No tools, no function declarations."""
-    from google import genai
-    from google.genai import types
-    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=TIMEOUT_MS))
-    response = client.models.generate_content(
+    from openai import OpenAI
+    client = OpenAI(api_key=key, timeout=TIMEOUT_S, max_retries=1)
+    response = client.responses.parse(
         model=model,
-        contents="<document>\n%s\n</document>" % visible_text,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            response_schema=RawInvoice,
-            temperature=0,
-        ),
+        instructions=SYSTEM_PROMPT,
+        input="<document>\n%s\n</document>" % visible_text,
+        text_format=RawInvoice,        # strict JSON schema
+        store=False,                   # do not retain invoice text at the provider
     )
-    return response.text or ""
+    return response.output_text or ""
 
 
 def quarantined(visible_text: str) -> Tuple[str, Optional[RawInvoice]]:
@@ -174,7 +173,7 @@ def quarantined(visible_text: str) -> Tuple[str, Optional[RawInvoice]]:
     key = api_key()
     if not key:
         return "skipped_no_key", None
-    model = os.environ.get("GUARD_GEMINI_MODEL", DEFAULT_MODEL)
+    model = os.environ.get("GUARD_OPENAI_MODEL", DEFAULT_MODEL)
     text = visible_text[:MAX_INPUT_CHARS].replace("</document>", "")
     digest = hashlib.sha256((model + "\0" + text).encode("utf-8")).hexdigest()
     if digest not in _cache:
