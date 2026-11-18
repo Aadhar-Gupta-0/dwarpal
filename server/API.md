@@ -110,3 +110,15 @@ authority. The trusted in-process fixture runner needs no runtime model/key.
 
 Lane D must add this signing helper to its MCP bridge before using `--mcp`.
 This is mandatory verification; there is no unsigned demo bypass.
+
+## Gaitway policy hook
+
+| Method | Path | Response |
+|---|---|---|
+| POST | /gaitway/policy | `{outcome: "allow" or "hold" or "block", reasons: string[], approvalLink: null}` |
+
+Machine-to-machine, not the approver token. The body is Gaitway's policy-hook
+request (`{id, type, agentId, walletId, sellerId, amountMicros, createdAt}`); the
+`gaitway-signature` header must be the hex HMAC-SHA256 of the raw body with
+`GAITWAY_HOOK_SECRET`, else 401. Reasons are fixed `REASON_TEXT` sentences.
+Each call appends one audit entry (actor `gaitway_policy`). See `docs/GAITWAY_BRIDGE.md`.

@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 import audit
 import store
 from pay.gateway import GatewayError, validate_config
-from server import service
+from server import gaitway_policy, service
 
 
 @asynccontextmanager
@@ -24,6 +24,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Dwarpal", version="1.0.0", lifespan=lifespan)
+app.include_router(gaitway_policy.router)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
                    allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
 
